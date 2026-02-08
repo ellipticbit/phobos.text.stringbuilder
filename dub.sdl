@@ -1,0 +1,5 @@
+name "stringbuilder"
+description "A mutable string builder class, similar to .NET's StringBuilder, that provides provides efficient methods for building and modifying strings."
+authors "Adam Wilson"
+copyright "Copyright © 2026, Adam Wilson"
+license "BSL-1.0"

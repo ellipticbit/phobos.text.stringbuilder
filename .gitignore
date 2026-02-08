@@ -1,0 +1,17 @@
+.dub
+docs.json
+__dummy.html
+docs/
+/stringbuilder
+stringbuilder.so
+stringbuilder.dylib
+stringbuilder.dll
+libstringbuilder.a
+stringbuilder.a
+stringbuilder.lib
+stringbuilder-test-*
+*.exe
+*.pdb
+*.o
+*.obj
+*.lst
