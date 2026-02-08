@@ -377,9 +377,35 @@ class StringBuilder
 
     StringBuilder replace(string oldValue, string newValue, size_t startIndex, size_t count)
     {
-        // Similar, but limited to range
-        // For simplicity, implement later if needed
-        return replace(oldValue, newValue); // TODO
+        size_t end = startIndex + count;
+        if (end > _length) end = _length;
+        size_t pos = startIndex;
+        while ((pos = find(_buffer[0 .. _length], oldValue, pos)) != size_t.max && pos < end)
+        {
+            size_t oldLen = oldValue.length;
+            size_t newLen = newValue.length;
+            if (oldLen == newLen)
+            {
+                _buffer[pos .. pos + newLen] = newValue[];
+            }
+            else
+            {
+                size_t diff = newLen - oldLen;
+                if (diff > 0)
+                {
+                    ensureCapacity(_length + diff);
+                    shiftRight(pos + oldLen, diff);
+                    _buffer[pos .. pos + newLen] = newValue[];
+                }
+                else
+                {
+                    _buffer[pos .. pos + newLen] = newValue[];
+                    shiftLeft(pos + newLen, -diff);
+                }
+            }
+            pos += newLen;
+        }
+        return this;
     }
 
     // Clear
@@ -498,6 +524,12 @@ unittest
     // Replace
     sb.replace("World", "D");
     assert(sb.toString() == "Hello D");
+
+    // Limited range replace
+    sb.clear();
+    sb.append("abc def ghi");
+    sb.replace("def", "xyz", 2, 10);
+    assert(sb.toString() == "abc xyz ghi");
 
     // Interpolated
     sb.clear();
