@@ -1,6 +1,8 @@
 # StringBuilder
 
-An `@safe` mutable string builder class for the D programming language, modeled after .NET's [`System.Text.StringBuilder`](https://learn.microsoft.com/en-us/dotnet/api/system.text.stringbuilder?view=net-10.0). It provides efficient methods for appending, inserting, removing, and replacing strings, with support for numeric types, wide strings, interpolated expressions, and more.
+A `@safe` mutable string builder class for the D programming language, modeled after .NET's [`System.Text.StringBuilder`](https://learn.microsoft.com/en-us/dotnet/api/system.text.stringbuilder?view=net-10.0). It provides efficient methods for appending, inserting, removing, and replacing strings, with support for numeric types, wide strings, interpolated expressions, and more.
+
+The purpose of this project is to experiment with various text handling issues that will be encountered during the [Phobos 3](https://github.com/dlang/phobos/blob/master/phobos/README.md) development process.
 
 ## Features
 
