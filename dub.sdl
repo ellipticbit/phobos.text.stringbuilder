@@ -1,4 +1,4 @@
-name "phobos.text.stringbuilder"
+name "phobos-text-stringbuilder"
 description "A mutable string builder class, similar to .NET's StringBuilder, that provides efficient methods for building and modifying strings."
 authors "Adam Wilson"
 copyright "Copyright © 2026, Adam Wilson"
