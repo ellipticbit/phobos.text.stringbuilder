@@ -15,3 +15,5 @@ stringbuilder-test-*
 *.o
 *.obj
 *.lst
+phobos-text-stringbuilder-test-library
+dub.selections.json
